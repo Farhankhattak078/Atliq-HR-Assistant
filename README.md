@@ -57,7 +57,7 @@ It supports employee management, leave tracking, meeting scheduling, IT support 
 ## 📂 Project Structure
 
 ```text
-Atliq-HR-Assist/
+Atliq-HR-Assistant/
 ├── HRMS/
 │   ├── __init__.py
 │   ├── employee_manager.py
@@ -80,16 +80,14 @@ Atliq-HR-Assist/
 - Python 3.12+
 - [uv](https://docs.astral.sh/uv/)
 - [Docker](https://www.docker.com/) (optional)
-- SMTP credentials for email functionality
+- SMTP credentials only if you want to send email
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Farhankhattak078/Atliq-HR-Assist.git
-cd Atliq-HR-Assist
+git clone https://github.com/Farhankhattak078/Atliq-HR-Assistant.git
+cd Atliq-HR-Assistant
 ```
-
-Replace the repository URL if your GitHub repository uses a different name.
 
 ### 2. Install Dependencies
 
@@ -99,16 +97,14 @@ uv sync
 
 ### 3. Configure Environment Variables
 
-Create a `.env` file in the project root and add the SMTP settings required by your implementation.
+Skip this step for the local demo. To enable email, create a `.env` file in the project root with Gmail SMTP credentials:
 
 ```env
-SMTP_HOST=smtp.example.com
-SMTP_PORT=587
-SMTP_USERNAME=your_email@example.com
-SMTP_PASSWORD=your_email_password
+CB_EMAIL=your_email@gmail.com
+CB_PASSWORD=your_gmail_app_password
 ```
 
-> Use the exact variable names expected by your code. Never commit API keys, passwords, or other secrets to GitHub.
+> Never commit credentials or real employee data.
 
 ### 4. Start the Server
 
@@ -116,7 +112,7 @@ SMTP_PASSWORD=your_email_password
 uv run python server.py
 ```
 
-The server's transport and MCP client configuration depend on the implementation in `server.py`.
+The server uses **stdio**. To try it with a local MCP client, set the executable to `uv` and pass the arguments `--directory /absolute/path/to/Atliq-HR-Assistant run python server.py`. List the available tools and try `get_employee_details` against the seeded demo records. Employee lookup does not send email.
 
 ## 🐳 Run with Docker
 
